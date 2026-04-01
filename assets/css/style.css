@@ -732,6 +732,10 @@ body.active { overflow: hidden; }
   gap: 30px;
 }
 
+.food-menu-list > li { display: none; }
+
+.food-menu-list > li.active { display: block; }
+
 .food-menu-card {
   background-color: var(--white);
   padding: 40px;

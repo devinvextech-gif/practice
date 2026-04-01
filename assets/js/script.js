@@ -90,3 +90,36 @@ window.addEventListener("scroll", function () {
   }
 
 });
+
+
+
+/**
+ * food menu filter
+ */
+
+const filterBtns = document.querySelectorAll("[data-filter-btn]");
+const filterItems = document.querySelectorAll("[data-category]");
+
+for (let i = 0; i < filterBtns.length; i++) {
+
+  filterBtns[i].addEventListener("click", function () {
+
+    const filterValue = this.dataset.filter;
+
+    for (let i = 0; i < filterItems.length; i++) {
+      if (filterValue === "all" || filterValue === filterItems[i].dataset.category) {
+        filterItems[i].classList.add("active");
+      } else {
+        filterItems[i].classList.remove("active");
+      }
+    }
+
+    for (let i = 0; i < filterBtns.length; i++) {
+      filterBtns[i].classList.remove("active");
+    }
+
+    this.classList.add("active");
+
+  });
+
+}
